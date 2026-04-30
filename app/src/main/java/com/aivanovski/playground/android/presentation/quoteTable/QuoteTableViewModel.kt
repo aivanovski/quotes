@@ -25,7 +25,7 @@ class QuoteTableViewModel : ViewModel() {
     private var maxNumberOfChangedCells = 300
     private var columns = 41
     private var rows = 250
-    private var rendererType = RendererType.SIMPLE_COMPOSE
+    private var rendererType = RendererType.COMPOSE_CANVAS
     private var cellCountInAggregatedCell = 5
     private var table: QuoteTable = createTable(existingTable = null)
     private var generator = createGenerator(table)
