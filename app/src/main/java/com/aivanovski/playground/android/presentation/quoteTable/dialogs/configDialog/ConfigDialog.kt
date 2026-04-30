@@ -156,6 +156,7 @@ private fun RendererType.getName(): String =
         RendererType.COMPOSE_TABLE -> "Compose Table"
         RendererType.SIMPLE_COMPOSE -> "Simple Compose"
         RendererType.COMPOSE_CANVAS -> "Compose Canvas"
+        RendererType.ANDROID_VIEW -> "Android View"
     }
 
 @Preview

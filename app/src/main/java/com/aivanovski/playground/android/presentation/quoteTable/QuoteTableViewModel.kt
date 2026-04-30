@@ -10,6 +10,7 @@ import com.aivanovski.playground.android.presentation.quoteTable.table.ComposeQu
 import com.aivanovski.playground.android.presentation.quoteTable.table.QuoteTable
 import com.aivanovski.playground.android.presentation.quoteTable.table.SimpleComposeQuoteTable
 import com.aivanovski.playground.android.presentation.quoteTable.table.TableConfig
+import com.aivanovski.playground.android.presentation.quoteTable.table.ViewQuoteTable
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -162,6 +163,15 @@ class QuoteTableViewModel : ViewModel() {
 
             RendererType.COMPOSE_CANVAS -> {
                 CanvasQuoteTable(config = createConfig())
+                    .apply {
+                        if (existingTable != null) {
+                            patchData(existingTable.getData())
+                        }
+                    }
+            }
+
+            RendererType.ANDROID_VIEW -> {
+                ViewQuoteTable(config = createConfig())
                     .apply {
                         if (existingTable != null) {
                             patchData(existingTable.getData())

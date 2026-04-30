@@ -42,6 +42,8 @@ import com.aivanovski.playground.android.presentation.quoteTable.table.ComposeQu
 import com.aivanovski.playground.android.presentation.quoteTable.table.SimpleComposeQuoteTable
 import com.aivanovski.playground.android.presentation.quoteTable.table.SimpleComposeQuoteTableUi
 import com.aivanovski.playground.android.presentation.quoteTable.table.TableConfig
+import com.aivanovski.playground.android.presentation.quoteTable.table.ViewQuoteTable
+import com.aivanovski.playground.android.presentation.quoteTable.table.ViewQuoteTableUi
 
 @Composable
 fun LazyTableScreen() {
@@ -124,6 +126,10 @@ fun LazyTableScreenContent(
 
                 is SimpleComposeQuoteTable -> {
                     SimpleComposeQuoteTableUi(table = state.table)
+                }
+
+                is ViewQuoteTable -> {
+                    ViewQuoteTableUi(table = state.table)
                 }
 
                 else -> throw IllegalStateException("Illegal table type: ${state.table}")
