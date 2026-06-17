@@ -42,21 +42,27 @@ class ItemProvider(
         key: Any
     ) {
         val item = state.value.getOrNull(index)
-        item?.content?.invoke(item.item)
+        item?.content?.invoke()
     }
 
     fun getItemIndexesInViewPort(
         rowRange: IntRange,
-        columndRange: IntRange
+        columnRange: IntRange
     ): List<Int> {
         val indexes = mutableListOf<Int>()
 
         state.value.forEachIndexed { index, item ->
-            if (item.item.row in rowRange || item.item.column in columndRange) {
+            if (item.item.row in rowRange && item.item.column in columnRange) {
                 indexes.add(index)
             }
         }
 
         return indexes
     }
+
+    fun getItem(index: Int) = state.value.getOrNull(index)?.item
+
+    fun getRowCount(): Int = state.value.maxOfOrNull { it.item.row + 1 } ?: 0
+
+    fun getColumnCount(): Int = state.value.maxOfOrNull { it.item.column + 1 } ?: 0
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -27,47 +28,39 @@ import androidx.compose.ui.unit.sp
 import com.aivanovski.playground.android.presentation.core.theme.AppTheme
 import com.aivanovski.playground.android.presentation.core.theme.LightTheme
 import com.aivanovski.playground.android.presentation.core.theme.ThemedPreview
+import com.aivanovski.playground.android.presentation.lazyTableLayout.LazyTableLayout
+import com.aivanovski.playground.android.presentation.lazyTableLayout.LazyTableState
+import com.aivanovski.playground.android.presentation.lazyTableLayout.model.TableItem
 import com.aivanovski.playground.android.presentation.quoteTable.CellHeight
 import com.aivanovski.playground.android.presentation.quoteTable.CellWidth
 import com.aivanovski.playground.android.presentation.quoteTable.model.TableCell
 import com.aivanovski.playground.android.presentation.quoteTable.model.TableCell.AggregatedTableCell
 import com.aivanovski.playground.android.presentation.quoteTable.model.TextAlignment
 import com.aivanovski.playground.android.presentation.quoteTable.toComposeAlignment
-import eu.wewox.lazytable.LazyTable
-import eu.wewox.lazytable.LazyTableItem
-import eu.wewox.lazytable.lazyTableDimensions
 
 @Composable
 fun ComposeQuoteTable(
     table: ComposeQuoteTable
 ) {
-    LazyTable(
-        // pinConfiguration = lazyTablePinConfiguration(columns = 1, rows = 1),
-        dimensions = lazyTableDimensions(
-            columnSize = { aggregatedColumnIndex ->
-                table.calculateAggregatedColumnWidth(aggregatedColumnIndex)
-            },
-            rowSize = { CellHeight }
-        ),
+    val state = remember { LazyTableState() }
+
+    LazyTableLayout(
+        state = state,
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
+        cellWidth = CellWidth,
+        cellHeight = CellHeight
     ) {
         items(
-            items = table.items,
-            layoutInfo = { item ->
-                LazyTableItem(
-                    column = item.value.column,
-                    row = item.value.row,
+            items = table.getData(),
+            layout = { cell ->
+                TableItem(
+                    row = cell.row,
+                    column = cell.column
                 )
             }
-        ) { item ->
-            val cell by item
-
-            RenderAggregatedTableCell(
-                config = table.config,
-                data = cell,
-                height = CellHeight
-            )
+        ) { cell ->
+            RenderTableCell(data = cell, height = CellHeight)
         }
     }
 }
